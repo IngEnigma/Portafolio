@@ -1,17 +1,211 @@
 ---
-
+import { projects } from "@/content/projects.ts"
+import { heroSkills} from "@/content/hero-skills.ts"
+import { skillCategories } from "@/content/skills.ts"
+import { Image } from "astro:assets"
+import { aboutItems } from "@/content/aboutItems.ts"
+import AboutCard from "@/components/ui/AboutCard.astro"
+import Avatar from "public/images/avatar.webp"
+import MainLayout from "@/layouts/MainLayout.astro";
+import Section from "@/components/ui/Section.astro"
+import ProjectCard from "@/components/ui/ProjectCard.astro";
+import SkillCard from "@/components/ui/SkillCard.astro";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<MainLayout>
+  <section
+    class="relative min-h-screen flex items-center bg-bg-base text-text-primary overflow-hidden"
+  >
+    <div
+      class="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(130,10,209,0.10),transparent_60%)]"
+    >
+    </div>
+
+    <div
+      class="relative container mx-auto px-6 grid md:grid-cols-2 gap-16 items-center opacity-0.8 animate-fadeInUp"
+    >
+      <!-- Texto -->
+      <div class="space-y-8">
+        <!-- Badge disponible -->
+        <span
+          class="inline-block text-xs font-semibold text-text-primary bg-accent-main/30 px-3 py-1 rounded-full"
+        >
+          Buscando rol como Junior Full-Stack
+        </span>
+
+        <!-- Título -->
+        <h1 class="font-heading text-4xl md:text-6xl font-bold leading-tight">
+          Hola, soy <span class="text-accent-main">Jesus</span><br />
+          Junior Full-Stack Developer
+        </h1>
+
+        <!-- Subtítulo estratégico -->
+        <p
+          class="font-body text-lg text-text-secondary max-w-xl leading-relaxed"
+        >
+          Construyo aplicaciones <strong
+            >escalables y de alto rendimiento</strong
+          > enfocadas en código mantenible y buenas prácticas. Especializado en
+          <strong>Angular, Astro, Go y Django</strong>, con experiencia en
+          proyectos móviles y exploración con modelos de IA.
+        </p>
+
+        <!-- Stack principal -->
+        <div
+          class="flex flex-wrap gap-3 text-sm font-medium text-text-tertiary"
+        >
+        {
+          heroSkills.map((skill, index) => (
+            <Fragment key={skill}>
+              <span>{skill}</span>
+              {index < heroSkills.length - 1 && <span>•</span>}
+            </Fragment>
+          ))
+        }
+        </div>
+
+        <!-- Botones -->
+        <div class="flex gap-4 flex-wrap pt-4">
+          <a
+            href="#proyectos"
+            class="px-6 py-3 rounded-xl bg-accent-main text-text-primary font-semibold
+                 hover:bg-accent-light transition-all duration-300
+                 shadow-lg hover:shadow-[0_0_25px_rgba(130,10,209,0.35)]"
+          >
+            Ver proyectos
+          </a>
+
+          <a
+            href="/cv.pdf"
+            class="px-6 py-3 rounded-xl border border-border text-text-secondary
+                 hover:border-accent-main hover:text-accent-light transition-all duration-300"
+          >
+            Descargar CV
+          </a>
+        </div>
+      </div>
+
+      <!-- Imagen / Visual -->
+      <div class="flex justify-center relative">
+        <div class="absolute w-72 h-72 bg-accent-main/20 blur-3xl rounded-full">
+        </div>
+
+        <Image
+          src={Avatar}
+          alt="Foto de IngEnigma"
+          class="relative w-80 md:w-[420px] lg:w-[480px]"
+        />
+      </div>
+    </div>
+  </section>
+  <Section
+    id="sobre-mi"
+    title="Sobre mi"
+    subtitle="Desarrollo software con mentalidad de producto y enfoque en arquitectura limpia."
+  >
+    <div class="grid md:grid-cols-3 gap-10">
+      {
+        aboutItems.map((item) => (
+          <AboutCard {...item} />
+        ))
+      }
+    </div>
+
+  </Section>
+  <Section
+    id="proyectos"
+    title="Proyectos Destacados"
+    subtitle="Aplicaciones construidas con enfoque en arquitectura limpia, rendimiento y experiencia de usuario."
+  >
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
+      {
+        projects.map((project) => (
+          <ProjectCard {...project} />
+        ))
+      }
+    </div>
+  </Section>
+  <Section
+    id="habilidades"
+    title="Habilidades Técnicas"
+    subtitle="Tecnologías y herramientas con las que construyo soluciones escalables y mantenibles."
+  >
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
+      {
+        skillCategories.map((category) => (
+          <SkillCard
+            title={category.title}
+            item={category.item}
+          />
+        ))
+      }
+    </div>
+  </Section>
+<section id="contacto" class="relative section-spacing">
+  <!-- Glow sutil -->
+  <div
+    class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(130,10,209,0.08),transparent_70%)]"
+  ></div>
+
+  <!-- Contenedor principal con grid de 2 columnas -->
+  <div class="container mx-auto px-6 relative z-10">
+    <div class="grid md:grid-cols-2 gap-12 items-center">
+      
+      {/* Columna izquierda - Texto */}
+      <div class="space-y-6">
+        <h2 class="section-title !text-left">  <!-- !text-left para alinear a la izquierda -->
+          ¿Tienes un proyecto en mente?
+        </h2>
+        <p class="text-text-secondary leading-relaxed text-lg max-w-xl">  <!-- Texto más grande -->
+          Estoy disponible para colaborar en proyectos frontend, arquitectura de
+          software o desarrollo de aplicaciones modernas. Construyamos algo sólido
+          y escalable.
+        </p>
+        <!-- Info de contacto adicional opcional -->
+        <div class="pt-4 space-y-3">
+          <p class="flex items-center gap-3 text-text-secondary">
+            <span class="text-accent-main">✉️</span>
+            yisus.abraham.26@gmail.com
+          </p>
+          <p class="flex items-center gap-3 text-text-secondary">
+            <span class="text-accent-main">📱</span>
+            +271 177 8475
+          </p>
+        </div>
+      </div>
+
+      {/* Columna derecha - Formulario */}
+      <div class="bg-bg-surface rounded-2xl p-6 md:p-8 border border-border">
+        <form class="space-y-5">
+          <input
+            type="text"
+            placeholder="Nombre"
+            class="input"
+          />
+
+          <input
+            type="email"
+            placeholder="Correo electrónico"
+            class="input"
+          />
+
+          <textarea
+            rows="4"
+            placeholder="Mensaje"
+            class="input"
+          ></textarea>
+
+          <button
+            class="w-full px-6 py-3 rounded-xl bg-accent-main
+               hover:bg-accent-light
+               transition-all duration-300 font-medium
+               shadow-md hover:shadow-[0_0_20px_rgba(130,10,209,0.35)]"
+          >
+            Enviar mensaje →
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+</MainLayout>

@@ -1,0 +1,14 @@
+---
+import { AboutItem } from "@/type/skillCategorty.ts"
+
+const { title, description } = Astro.props as AboutItem
+---
+
+<div class="card card-padding card-hover">
+  <h3 class="text-text-primary font-semibold text-lg mb-4">
+    {title}
+  </h3>
+  <p class="text-text-secondary leading-relaxed">
+    {description}
+  </p>
+</div>

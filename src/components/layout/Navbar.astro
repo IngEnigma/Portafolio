@@ -1,0 +1,108 @@
+---
+
+---
+
+<header class="fixed top-0 left-0 w-full z-50">
+  <nav class="backdrop-blur-md bg-bg-base/70 border-b border-border backdrop-saturate-150">
+    <div class="container mx-auto px-6 py-3 flex items-center justify-between">
+      <!-- Logo / Nombre -->
+      <a href="/" class="font-heading text-lg font-semibold tracking-wide">
+        <span class="text-accent-main">Ing</span><span class="text-text-primary">Enigma</span>
+      </a>
+
+      <!-- Links Desktop -->
+      <div
+        class="hidden md:flex items-center gap-8 lp:gap-8 text-sm text-text-secondary"
+      >
+        <a
+          href="#sobre"
+          class="hover:text-accent-light transition-colors duration-300"
+        >
+          Sobre mí
+        </a>
+
+        <a
+          href="#proyectos"
+          class="hover:text-accent-light transition-colors duration-300"
+        >
+          Proyectos
+        </a>
+
+        <a
+          href="#habilidades"
+          class="hover:text-accent-light transition-colors duration-300"
+        >
+          Habilidades
+        </a>
+
+        <a
+          href="#contacto"
+          class="hover:text-accent-light transition-colors duration-300"
+        >
+          Contacto
+        </a>
+      </div>
+
+      <!-- CTA -->
+      <div class="hidden md:block">
+        <a
+          href="/cv.pdf"
+          class="px-5 py-2.5 rounded-lg bg-accent-main
+                text-center text-text-primary font-medium text-sm
+                hover:bg-accent-light
+                transition-all duration-300
+                shadow-md hover:shadow-[0_0_20px_rgba(130,10,209,0.35)]"
+        >
+          CV
+        </a>
+      </div>
+
+      <!-- Mobile Button -->
+      <button
+        class="md:hidden text-text-primary"
+        id="menu-btn"
+        aria-label="Abrir menú"
+      >
+        ☰
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div
+    id="mobile-menu"
+    class="hidden md:hidden bg-bg-surface border-b border-border"
+  >
+    <div class="px-6 py-6 flex flex-col gap-6 text-text-secondary">
+      <a href="#sobre" class="hover:text-accent-light transition"> Sobre mí </a>
+
+      <a href="#proyectos" class="hover:text-accent-light transition">
+        Proyectos
+      </a>
+
+      <a href="#habilidades" class="hover:text-accent-light transition">
+        Habilidades
+      </a>
+
+      <a href="#contacto" class="hover:text-accent-light transition">
+        Contacto
+      </a>
+
+      <a
+        href="/cv.pdf"
+        class="mt-4 px-4 py-2 rounded-lg bg-accent-main text-center"
+      >
+        Descargar CV
+      </a>
+    </div>
+  </div>
+</header>
+
+<script>
+  const btn = document.getElementById("menu-btn");
+  const menu = document.getElementById("mobile-menu");
+
+  btn?.addEventListener("click", () => {
+    menu?.classList.toggle("hidden");
+  });
+</script>

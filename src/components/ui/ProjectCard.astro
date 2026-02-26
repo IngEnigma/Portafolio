@@ -1,0 +1,65 @@
+---
+import type { Projects } from "@/types/project"
+
+const { title, description, image, tech, demo, github } = Astro.props as Projects;
+---
+
+<div
+  class="group card card-hover card-interactive card-elevated"        
+>
+  <!-- Imagen -->
+  <div class="relative overflow-hidden">
+    <img
+      src={image}
+      alt={title}
+      class="w-full h-48 object-cover
+             transition-transform duration-500
+             group-hover:scale-105"
+    />
+  </div>
+
+  <!-- Contenido -->
+  <div class="p-6 space-y-4">
+    <h3 class="font-heading text-text-primary font-semibold">
+      {title}
+    </h3>
+
+    <p class="text-text-secondary text-sm leading-relaxed">
+      {description}
+    </p>
+
+    <!-- Tech Tags -->
+    <div class="flex flex-wrap gap-2 pt-2">
+      {
+        tech.map((item: string) => (
+          <span
+            class="text-xs px-3 py-1 rounded-full 
+                     bg-bg-muted text-text-tertiary 
+                     border border-border"
+          >
+            {item}
+          </span>
+        ))
+      }
+    </div>
+
+    <!-- Links -->
+    <div class="flex gap-4 pt-4">
+      <a
+        href={demo}
+        class="text-sm text-accent-main
+               hover:text-accent-light transition-colors"
+      >
+        Ver Codigo →
+      </a>
+
+      <a
+        href={github}
+        class="text-sm text-text-secondary
+               hover:text-accent-light transition-colors"
+      >
+        GitHub
+      </a>
+    </div>
+  </div>
+</div>
