@@ -1,21 +1,47 @@
 ---
-import type { Projects } from "@/types/project"
+import type { Project } from "@/types/project"
 
-const { title, description, image, tech, demo, github } = Astro.props as Projects;
+const { title, description, images, tech, demo, github, orientation } = Astro.props as Project;
+const isMobileProject = orientation === "movil";
+const desktopImage = images[0];
+const mobileImages = images.slice(0, 2);
 ---
 
 <div
-  class="group card card-hover card-interactive card-elevated"        
+  class="group card card-hover card-interactive card-elevated overflow-hidden"
 >
   <!-- Imagen -->
-  <div class="relative overflow-hidden">
-    <img
-      src={image}
-      alt={title}
-      class="w-full h-48 object-cover
-             transition-transform duration-500
-             group-hover:scale-105"
-    />
+  <div class="relative aspect-video overflow-hidden">
+    {
+      isMobileProject ? (
+        <div class="grid grid-cols-2 gap-3 h-full p-3 bg-black">
+          {mobileImages.map((image, index) => (
+            <div class="h-full w-full rounded-lg bg-black/70 flex items-center justify-center overflow-hidden">
+              <img
+                src={image}
+                alt={`${title} captura ${index + 1}`}
+                class="max-h-full max-w-full object-contain transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
+          ))}
+        </div>
+      ) : (
+        desktopImage && (
+          <div class="h-full w-full flex items-center justify-center p-3">
+            <img
+              src={desktopImage}
+              alt={`${title} captura principal`}
+              class="max-h-full max-w-full object-contain transition-transform duration-500 group-hover:scale-105"
+            />
+          </div>
+        )
+      )
+    }
+
+    <!-- Overlay hover -->
+    <div
+      class="pointer-events-none absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300"
+    ></div>
   </div>
 
   <!-- Contenido -->
@@ -28,14 +54,13 @@ const { title, description, image, tech, demo, github } = Astro.props as Project
       {description}
     </p>
 
-    <!-- Tech Tags -->
     <div class="flex flex-wrap gap-2 pt-2">
       {
         tech.map((item: string) => (
           <span
             class="text-xs px-3 py-1 rounded-full 
-                     bg-bg-muted text-text-tertiary 
-                     border border-border"
+                   bg-bg-muted text-text-tertiary 
+                   border border-border"
           >
             {item}
           </span>
@@ -43,14 +68,13 @@ const { title, description, image, tech, demo, github } = Astro.props as Project
       }
     </div>
 
-    <!-- Links -->
     <div class="flex gap-4 pt-4">
       <a
         href={demo}
         class="text-sm text-accent-main
                hover:text-accent-light transition-colors"
       >
-        Ver Codigo →
+        Ver Código →
       </a>
 
       <a

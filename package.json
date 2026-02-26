@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@astrojs/tailwind": "^6.0.2",
+    "@lucide/astro": "^0.575.0",
     "astro": "^5.17.1"
   },
   "devDependencies": {

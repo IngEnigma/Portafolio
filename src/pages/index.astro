@@ -1,13 +1,14 @@
 ---
-import { projects } from "@/content/projects.ts"
-import { heroSkills} from "@/content/hero-skills.ts"
-import { skillCategories } from "@/content/skills.ts"
-import { Image } from "astro:assets"
-import { aboutItems } from "@/content/aboutItems.ts"
-import AboutCard from "@/components/ui/AboutCard.astro"
-import Avatar from "public/images/avatar.webp"
+import { projects } from "@/content/projects.ts";
+import { heroSkills } from "@/content/heroSkills";
+import { skillCategories } from "@/content/skills.ts";
+import { Image } from "astro:assets";
+import { aboutItems } from "@/content/aboutItems.ts";
+import { Mail, Phone } from "@lucide/astro";
+import AboutCard from "@/components/ui/AboutCard.astro";
+import Avatar from "public/images/avatar.webp";
 import MainLayout from "@/layouts/MainLayout.astro";
-import Section from "@/components/ui/Section.astro"
+import Section from "@/components/ui/Section.astro";
 import ProjectCard from "@/components/ui/ProjectCard.astro";
 import SkillCard from "@/components/ui/SkillCard.astro";
 ---
@@ -54,14 +55,14 @@ import SkillCard from "@/components/ui/SkillCard.astro";
         <div
           class="flex flex-wrap gap-3 text-sm font-medium text-text-tertiary"
         >
-        {
-          heroSkills.map((skill, index) => (
-            <Fragment key={skill}>
-              <span>{skill}</span>
-              {index < heroSkills.length - 1 && <span>•</span>}
-            </Fragment>
-          ))
-        }
+          {
+            heroSkills.map((skill, index) => (
+              <Fragment key={skill}>
+                <span>{skill}</span>
+                {index < heroSkills.length - 1 && <span>•</span>}
+              </Fragment>
+            ))
+          }
         </div>
 
         <!-- Botones -->
@@ -77,6 +78,7 @@ import SkillCard from "@/components/ui/SkillCard.astro";
 
           <a
             href="/cv.pdf"
+            download="CV_Jesus_Abraham.pdf"
             class="px-6 py-3 rounded-xl border border-border text-text-secondary
                  hover:border-accent-main hover:text-accent-light transition-all duration-300"
           >
@@ -104,13 +106,8 @@ import SkillCard from "@/components/ui/SkillCard.astro";
     subtitle="Desarrollo software con mentalidad de producto y enfoque en arquitectura limpia."
   >
     <div class="grid md:grid-cols-3 gap-10">
-      {
-        aboutItems.map((item) => (
-          <AboutCard {...item} />
-        ))
-      }
+      {aboutItems.map((item) => <AboutCard {...item} />)}
     </div>
-
   </Section>
   <Section
     id="proyectos"
@@ -118,11 +115,7 @@ import SkillCard from "@/components/ui/SkillCard.astro";
     subtitle="Aplicaciones construidas con enfoque en arquitectura limpia, rendimiento y experiencia de usuario."
   >
     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
-      {
-        projects.map((project) => (
-          <ProjectCard {...project} />
-        ))
-      }
+      {projects.map((project) => <ProjectCard {...project} />)}
     </div>
   </Section>
   <Section
@@ -133,79 +126,92 @@ import SkillCard from "@/components/ui/SkillCard.astro";
     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
       {
         skillCategories.map((category) => (
-          <SkillCard
-            title={category.title}
-            item={category.item}
-          />
+          <SkillCard title={category.title} item={category.item} />
         ))
       }
     </div>
   </Section>
-<section id="contacto" class="relative section-spacing">
-  <!-- Glow sutil -->
-  <div
-    class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(130,10,209,0.08),transparent_70%)]"
-  ></div>
+  <section id="contacto" class="relative section-spacing">
+    <!-- Glow sutil -->
+    <div
+      class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(130,10,209,0.08),transparent_70%)]"
+    >
+    </div>
 
-  <!-- Contenedor principal con grid de 2 columnas -->
-  <div class="container mx-auto px-6 relative z-10">
-    <div class="grid md:grid-cols-2 gap-12 items-center">
-      
-      {/* Columna izquierda - Texto */}
-      <div class="space-y-6">
-        <h2 class="section-title !text-left">  <!-- !text-left para alinear a la izquierda -->
-          ¿Tienes un proyecto en mente?
-        </h2>
-        <p class="text-text-secondary leading-relaxed text-lg max-w-xl">  <!-- Texto más grande -->
-          Estoy disponible para colaborar en proyectos frontend, arquitectura de
-          software o desarrollo de aplicaciones modernas. Construyamos algo sólido
-          y escalable.
-        </p>
-        <!-- Info de contacto adicional opcional -->
-        <div class="pt-4 space-y-3">
-          <p class="flex items-center gap-3 text-text-secondary">
-            <span class="text-accent-main">✉️</span>
-            yisus.abraham.26@gmail.com
+    <!-- Contenedor principal con grid de 2 columnas -->
+    <div class="container mx-auto px-6 relative z-10">
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        {/* Columna izquierda - Texto */}
+        <div class="space-y-6">
+          <h2 class="section-title !text-left">
+            <!-- !text-left para alinear a la izquierda -->
+            ¿Tienes un proyecto en mente?
+          </h2>
+          <p class="text-text-secondary leading-relaxed text-lg max-w-xl">
+            <!-- Texto más grande -->
+            Estoy disponible para colaborar en proyectos frontend, arquitectura de
+            software o desarrollo de aplicaciones modernas. Construyamos algo sólido
+            y escalable.
           </p>
-          <p class="flex items-center gap-3 text-text-secondary">
-            <span class="text-accent-main">📱</span>
-            +271 177 8475
-          </p>
+          <!-- Info de contacto adicional opcional -->
+          <div class="pt-4 space-y-3">
+            <p class="flex items-center gap-3 text-text-secondary">
+              <Mail class="text-accent-main" />
+              yisus.abraham.26@gmail.com
+            </p>
+            <p class="flex items-center gap-3 text-text-secondary">
+              <Phone class="text-accent-main" />
+              +52 271 177 8475
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-bg-surface rounded-2xl p-6 md:p-8 border border-border">
+          <form
+            action="https://formspree.io/f/mykdonlo"
+            method="POST"
+            class="space-y-5"
+          >
+            <!-- Campo para el nombre -->
+            <input
+              type="text"
+              name="nombre"
+              placeholder="Nombre"
+              class="input"
+              autocomplete="off"
+              required
+            />
+
+            <!-- Campo para el correo (atributo name importante) -->
+            <input
+              type="email"
+              name="_replyto"
+              placeholder="Correo electrónico"
+              class="input"
+              autocomplete="off"
+              required
+            />
+
+            <!-- Campo para el mensaje -->
+            <textarea
+              name="mensaje"
+              rows="4"
+              placeholder="Mensaje"
+              class="input"
+              required></textarea>
+
+            <button
+              type="submit"
+              class="w-full px-6 py-3 rounded-xl bg-accent-main
+                hover:bg-accent-light
+                transition-all duration-300 font-medium
+                shadow-md hover:shadow-[0_0_20px_rgba(130,10,209,0.35)]"
+            >
+              Enviar mensaje →
+            </button>
+          </form>
         </div>
       </div>
-
-      {/* Columna derecha - Formulario */}
-      <div class="bg-bg-surface rounded-2xl p-6 md:p-8 border border-border">
-        <form class="space-y-5">
-          <input
-            type="text"
-            placeholder="Nombre"
-            class="input"
-          />
-
-          <input
-            type="email"
-            placeholder="Correo electrónico"
-            class="input"
-          />
-
-          <textarea
-            rows="4"
-            placeholder="Mensaje"
-            class="input"
-          ></textarea>
-
-          <button
-            class="w-full px-6 py-3 rounded-xl bg-accent-main
-               hover:bg-accent-light
-               transition-all duration-300 font-medium
-               shadow-md hover:shadow-[0_0_20px_rgba(130,10,209,0.35)]"
-          >
-            Enviar mensaje →
-          </button>
-        </form>
-      </div>
     </div>
-  </div>
-</section>
+  </section>
 </MainLayout>
